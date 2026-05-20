@@ -16,8 +16,6 @@ public class ProductController {
 
     @Autowired
     private ProductService service;
-
-    // ADD PRODUCT
     @PostMapping
     public Product addProduct(
             @RequestBody Product product
@@ -25,15 +23,11 @@ public class ProductController {
 
         return service.addProduct(product);
     }
-
-    // GET ALL PRODUCTS
     @GetMapping
     public List<Product> getProducts() {
 
         return service.getAllProducts();
     }
-
-    // GET PRODUCT BY ID
     @GetMapping("/{id}")
     public Product getProductById(
             @PathVariable Long id
@@ -41,8 +35,6 @@ public class ProductController {
 
         return service.getProductById(id);
     }
-
-    // UPDATE PRODUCT
     @PutMapping("/{id}")
     public Product updateProduct(
             @PathVariable Long id,
@@ -52,8 +44,6 @@ public class ProductController {
 
         return service.updateProduct(id, product);
     }
-
-    // DELETE PRODUCT
     @DeleteMapping("/{id}")
     public String deleteProduct(
             @PathVariable Long id

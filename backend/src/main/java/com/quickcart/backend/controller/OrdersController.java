@@ -17,8 +17,6 @@ public class OrdersController {
 
     @Autowired
     private OrdersService service;
-
-    // PLACE ORDER
     @PostMapping
     public Orders placeOrder(
             @RequestBody Orders order
@@ -26,8 +24,6 @@ public class OrdersController {
 
         return service.placeOrder(order);
     }
-
-    // GET USER ORDERS
     @GetMapping("/user/{userId}")
     public List<Orders> getUserOrders(
             @PathVariable Long userId
@@ -35,15 +31,11 @@ public class OrdersController {
 
         return service.getUserOrders(userId);
     }
-
-    // GET ALL ORDERS
     @GetMapping
     public List<Orders> getAllOrders() {
 
         return service.getAllOrders();
     }
-
-    // CANCEL ORDER
     @PutMapping("/cancel/{id}")
     public Orders cancelOrder(
             @PathVariable Long id

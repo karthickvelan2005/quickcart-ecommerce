@@ -17,8 +17,6 @@ public class AddressController {
 
     @Autowired
     private AddressService service;
-
-    // ADD ADDRESS
     @PostMapping
     public Address addAddress(
             @RequestBody Address address
@@ -26,8 +24,6 @@ public class AddressController {
 
         return service.addAddress(address);
     }
-
-    // GET USER ADDRESSES
     @GetMapping("/{userId}")
     public List<Address> getUserAddresses(
             @PathVariable Long userId
@@ -35,8 +31,6 @@ public class AddressController {
 
         return service.getUserAddresses(userId);
     }
-
-    // DELETE ADDRESS
     @DeleteMapping("/{id}")
     public String deleteAddress(
             @PathVariable Long id

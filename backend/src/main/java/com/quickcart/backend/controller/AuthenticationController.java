@@ -16,12 +16,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-
-/**
- * AuthenticationController - Handles user authentication (login/logout)
- * Manages JWT token generation and session tracking
- * Endpoints: /api/auth/login, /api/auth/register, /api/auth/logout
- */
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin("*")
@@ -57,29 +51,18 @@ public class AuthenticationController {
             if (authRequest.getPassword() == null || authRequest.getPassword().trim().isEmpty()) {
                 throw new UnauthorizedException("Password is required");
             }
-
-            // Find user by email
             User user = userRepository.findByEmail(authRequest.getEmail());
             if (user == null) {
                 throw new UnauthorizedException("Invalid email or password");
             }
-
-            // Validate password using BCrypt
             String result = authenticationService.loginUser(authRequest.getEmail(), authRequest.getPassword());
             if (result == null || result.equals("Invalid email or password")) {
                 throw new UnauthorizedException("Invalid email or password");
             }
-
-            // Generate new JWT token with role
             String token = jwtUtil.generateToken(user.getEmail(), user.getRole());
-
-            // Update user's active token - single-tab session protection
-            // This invalidates any previous tokens
             user.setActiveToken(token);
             user.setLastLoginTime(LocalDateTime.now());
             userRepository.save(user);
-
-            // Return success response with token and user details
             AuthResponse authResponse = new AuthResponse(
                     token,
                     user.getEmail(),
@@ -123,14 +106,10 @@ public class AuthenticationController {
             if (registrationRequest.getRole() == null || registrationRequest.getRole().trim().isEmpty()) {
                 throw new UnauthorizedException("Role is required");
             }
-
-            // Check if email already exists
             User existingUser = userRepository.findByEmail(registrationRequest.getEmail());
             if (existingUser != null) {
                 throw new UnauthorizedException("Email already registered");
             }
-
-            // Call service to register user
             String result = authenticationService.registerUser(registrationRequest);
             if (result == null || result.contains("already")) {
                 throw new UnauthorizedException(result);
@@ -205,8 +184,6 @@ public class AuthenticationController {
             }
 
             String token = authHeader.substring(7);
-            
-            // Validate token
             if (!jwtUtil.validateToken(token)) {
                 throw new UnauthorizedException("Invalid or expired token");
             }
@@ -220,8 +197,6 @@ public class AuthenticationController {
             if (user == null) {
                 throw new UnauthorizedException("User not found");
             }
-
-            // Check if token matches active token (single-tab protection)
             if (!user.getActiveToken().equals(token)) {
                 throw new UnauthorizedException("Session expired. Please login again");
             }

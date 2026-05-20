@@ -17,8 +17,6 @@ public class CartController {
 
     @Autowired
     private CartService service;
-
-    // ADD TO CART
     @PostMapping
     public Cart addToCart(
             @RequestBody Cart cart
@@ -26,8 +24,6 @@ public class CartController {
 
         return service.addToCart(cart);
     }
-
-    // VIEW USER CART
     @GetMapping("/{userId}")
     public List<Cart> getUserCart(
             @PathVariable Long userId
@@ -35,8 +31,6 @@ public class CartController {
 
         return service.getUserCart(userId);
     }
-
-    // UPDATE CART QUANTITY
     @PutMapping("/{id}")
     public Cart updateCart(
             @PathVariable Long id,
@@ -45,8 +39,6 @@ public class CartController {
 
         return service.updateCart(id, cart);
     }
-
-    // REMOVE CART ITEM
     @DeleteMapping("/{id}")
     public String removeCartItem(
             @PathVariable Long id

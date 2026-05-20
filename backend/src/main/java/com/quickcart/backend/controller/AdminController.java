@@ -14,9 +14,6 @@ public class AdminController {
 
     @Autowired
     private AdminService adminService;
-
-    // ========== ORDER MANAGEMENT ==========
-
     @GetMapping("/orders")
     public List<Order> getAllOrders() {
         return adminService.getAllOrders();
@@ -36,9 +33,6 @@ public class AdminController {
     public String updateShippingStatus(@PathVariable Long id, @RequestParam String trackingNumber) {
         return adminService.updateShippingStatus(id, trackingNumber);
     }
-
-    // ========== PRODUCT APPROVAL ==========
-
     @GetMapping("/products/pending")
     public List<Product> getPendingProducts() {
         return adminService.getPendingProducts();
@@ -53,9 +47,6 @@ public class AdminController {
     public String rejectProduct(@PathVariable Long id, @RequestParam String reason) {
         return adminService.rejectProduct(id, reason);
     }
-
-    // ========== REFUND MANAGEMENT ==========
-
     @GetMapping("/refunds/requests")
     public List<Order> getRefundRequests() {
         return adminService.getRefundRequests();
@@ -70,9 +61,6 @@ public class AdminController {
     public String rejectRefund(@PathVariable Long id, @RequestParam String reason) {
         return adminService.rejectRefund(id, reason);
     }
-
-    // ========== COMPLAINT MANAGEMENT ==========
-
     @GetMapping("/complaints")
     public List<Complaint> getAllComplaints() {
         return adminService.getAllComplaints();
@@ -87,9 +75,6 @@ public class AdminController {
     public String handleComplaint(@PathVariable Long id, @RequestParam String resolution) {
         return adminService.handleComplaint(id, resolution);
     }
-
-    // ========== INVENTORY MANAGEMENT ==========
-
     @GetMapping("/products")
     public List<Product> getAllProducts() {
         return adminService.getAllProducts();
@@ -104,9 +89,6 @@ public class AdminController {
     public List<Product> getLowStockProducts(@RequestParam(defaultValue = "10") Integer threshold) {
         return adminService.getLowStockProducts(threshold);
     }
-
-    // ========== CATEGORY MANAGEMENT ==========
-
     @GetMapping("/categories")
     public List<Category> getAllCategories() {
         return adminService.getAllCategories();
@@ -121,9 +103,6 @@ public class AdminController {
     public String updateCategory(@PathVariable Long id, @RequestBody Category category) {
         return adminService.updateCategory(id, category);
     }
-
-    // ========== ANALYTICS ==========
-
     @GetMapping("/analytics/orders")
     public String getOrderAnalytics() {
         return adminService.getOrderAnalytics();

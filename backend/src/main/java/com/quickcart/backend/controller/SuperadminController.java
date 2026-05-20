@@ -15,8 +15,6 @@ public class SuperadminController {
     @Autowired
     private SuperadminService superadminService;
 
-    // ========== USER MANAGEMENT ==========
-
     @GetMapping("/users")
     public List<User> getAllUsers() {
         return superadminService.getAllUsers();
@@ -37,8 +35,6 @@ public class SuperadminController {
         return superadminService.deleteUser(id);
     }
 
-    // ========== ADMIN MANAGEMENT ==========
-
     @GetMapping("/admins")
     public List<User> getAllAdmins() {
         return superadminService.getAllAdmins();
@@ -54,8 +50,6 @@ public class SuperadminController {
         return superadminService.removeAdmin(id);
     }
 
-    // ========== VENDOR APPROVAL ==========
-
     @GetMapping("/vendors")
     public List<User> getAllVendors() {
         return superadminService.getAllVendors();
@@ -70,9 +64,6 @@ public class SuperadminController {
     public String rejectVendor(@PathVariable Long id) {
         return superadminService.rejectVendor(id);
     }
-
-    // ========== ANALYTICS & REPORTS ==========
-
     @GetMapping("/stats")
     public String getPlatformStats() {
         return superadminService.getPlatformStats();
@@ -83,8 +74,6 @@ public class SuperadminController {
         return superadminService.generateAnalyticsReport();
     }
 
-    // ========== COMMISSION MANAGEMENT ==========
-
     @PostMapping("/commission/set")
     public String setCommission(@RequestParam Long categoryId, @RequestParam Double commission) {
         return superadminService.setCommission(categoryId, commission);
@@ -94,8 +83,6 @@ public class SuperadminController {
     public String getCommissionDetails() {
         return superadminService.getCommissionDetails();
     }
-
-    // ========== DISPUTE HANDLING ==========
 
     @GetMapping("/disputes")
     public String getAllDisputes() {

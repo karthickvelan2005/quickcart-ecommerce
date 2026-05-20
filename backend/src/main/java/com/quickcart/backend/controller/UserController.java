@@ -68,8 +68,6 @@ public class UserController {
                 password
         );
     }
-
-    // LOGIN USER BY ROLE
     @PostMapping("/login/{role}")
     public String loginUserByRole(
             @PathVariable String role,
@@ -88,8 +86,6 @@ public class UserController {
                 role
         );
     }
-
-    // REGISTER CUSTOMER
     @PostMapping("/register/customer")
     public String registerCustomer(
             @RequestBody RegistrationRequest request
